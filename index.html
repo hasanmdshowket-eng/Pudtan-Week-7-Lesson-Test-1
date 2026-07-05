@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge English KET/PET Masterclass Suite</title>
+    <!-- Tailwind CSS for robust layout and spacing parameters -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .academic-serif {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+        }
+        
+        .modern-sans {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .academic-double-border {
+            border: 4px double #1e293b;
+        }
+        
+        .parchment-bg {
+            background-color: #fcfbf7;
+        }
+
+        /* Custom scrollbar to keep layout clean */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-900 modern-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100">
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="bg-amber-800 text-white font-serif font-bold px-3 py-1.5 rounded text-sm tracking-wider">
+                    A2/B1
+                </span>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight text-stone-800">Cambridge KET/PET Masterclass Exam</h1>
+                    <p class="text-[11px] text-stone-500 font-serif italic">Curriculum Reference: "Future_English_Blueprint.pptx" & "Week 7 Study Guide_ Future Plans (Grade 5 KET_PET).pdf"</p>
+                </div>
+            </div>
+            
+            <!-- Persistent Status Widget -->
+            <div id="exam-indicator-bar" class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-rose-50 text-rose-800 px-3.5 py-1.5 rounded-lg border border-rose-200 text-xs font-semibold">
+                    <svg class="w-3.5 h-3.5 animate-spin text-rose-600" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span>Time Remaining:</span>
+                    <span id="exam-timer-clock" class="font-mono font-bold text-sm">40:00</span>
+                </div>
+                <div class="text-xs font-semibold text-stone-600 bg-stone-100 px-3 py-1.5 rounded-lg border border-stone-200">
+                    Progress: <span id="items-progress-ratio" class="font-bold text-indigo-600">0/45</span> Complete
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full flex flex-col md:flex-row gap-6">
+        
+        <!-- Welcome Setup Box -->
+        <div id="welcome-setup-panel" class="w-full bg-white rounded-xl shadow-md border border-stone-200 p-8 max-w-xl mx-auto my-8">
+            <div class="text-center border-b border-stone-200 pb-6 mb-6">
+                <div class="inline-flex p-3 bg-indigo-50 text-indigo-600 rounded-full mb-3">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight font-serif text-stone-800">Linguistic Diagnostic Examination</h2>
+                <p class="text-xs text-stone-500 mt-1 font-serif italic">Synthesizing Courseware & Media Materials</p>
+            </div>
+
+            <!-- Student Registration -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Candidate Full Name</label>
+                    <input type="text" id="candidate-name-field" placeholder="e.g., Pudtan" class="w-full px-3.5 py-2 border border-stone-300 rounded focus:ring-2 focus:ring-indigo-500 focus:outline-none transition text-sm" />
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Grade Level</label>
+                        <select id="candidate-grade-bracket" class="w-full px-3 py-2 border border-stone-300 rounded focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white text-sm">
+                            <option value="Grade 5 Bilingual">Grade 5 Bilingual</option>
+                            <option value="Grade 5 Standard">Grade 5 Standard</option>
+                            <option value="Grade 6 Prep">Grade 6 Prep</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Assessment Target</label>
+                        <select id="diagnostic-target" class="w-full px-3 py-2 border border-stone-300 rounded focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white text-sm">
+                            <option value="Standard KET-PET Exam">Combined KET-PET (45 MCQs)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Syllabus Context Warning Box -->
+                <div class="bg-stone-50 border border-stone-200 rounded p-4 mt-4">
+                    <h4 class="text-xs font-bold text-stone-800 flex items-center gap-1.5 uppercase tracking-wide">
+                        <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        Syllabus References Activated
+                    </h4>
+                    <p class="text-[11px] text-stone-600 mt-1 leading-relaxed">
+                        This unified evaluation matches parameters defined within <span class="font-semibold italic">"Future_English_Blueprint.pptx"</span> and <span class="font-semibold italic">"Week 7 Study Guide_ Future Plans (Grade 5 KET_PET).pdf"</span>. It includes interactive visual models designed from <span class="font-semibold italic">"How_to_Choose_Between_Will_and_Going_To.mp4"</span>.
+                    </p>
+                </div>
+
+                <button id="initialize-test-trigger" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 rounded shadow transition duration-200 mt-4 flex justify-center items-center gap-2 text-sm tracking-wide">
+                    <span>Initialize Exam Session</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="active-test-suite" class="hidden w-full flex flex-col lg:flex-row gap-6">
+            
+            <!-- Left Side Panel: Diagnostic Navigation -->
+            <div class="w-full lg:w-72 flex flex-col gap-4 shrink-0">
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+                    <h3 class="text-xs font-bold text-stone-500 uppercase tracking-widest mb-3">Questions Matrix</h3>
+                    
+                    <div class="flex items-center justify-between mb-4 text-[10px] font-semibold text-stone-600">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-stone-100 border rounded-full inline-block"></span>Pending</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-stone-800 rounded-full inline-block"></span>Complete</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-amber-100 ring-1 ring-amber-500 rounded-full inline-block"></span>Current</span>
+                    </div>
+
+                    <div id="navigation-matrix-board" class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1">
+                        <!-- Navigation bubbles populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Informational Block Card -->
+                <div class="bg-stone-900 text-stone-100 p-4 rounded-xl border border-stone-800">
+                    <h4 class="text-xs font-bold text-amber-500 uppercase tracking-widest">Active Section Focus</h4>
+                    <p id="nav-section-title" class="text-sm font-semibold mt-1 font-serif">Awaiting initialization...</p>
+                    <p id="nav-section-description" class="text-[11px] text-stone-400 mt-1 leading-relaxed">Please begin the exam to view sections.</p>
+                </div>
+            </div>
+
+            <!-- Right Area: The Academic Exam Paper -->
+            <div class="flex-grow flex flex-col gap-4">
+                
+                <!-- Section Selector Tabs -->
+                <div class="flex border border-stone-200 rounded bg-stone-200/50 p-1 gap-1 overflow-x-auto">
+                    <button onclick="switchActiveSection(0)" class="px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-600 transition" id="section-nav-pill-0">Grammar</button>
+                    <button onclick="switchActiveSection(1)" class="px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-600 transition" id="section-nav-pill-1">Vocabulary</button>
+                    <button onclick="switchActiveSection(2)" class="px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-600 transition" id="section-nav-pill-2">Notice Scan</button>
+                    <button onclick="switchActiveSection(3)" class="px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-600 transition" id="section-nav-pill-3">Detective</button>
+                    <button onclick="switchActiveSection(4)" class="px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-600 transition" id="section-nav-pill-4">Writing Blueprint</button>
+                </div>
+
+                <!-- Main Sheet Card -->
+                <div class="bg-white rounded-xl border border-stone-200 shadow p-6 md:p-8 flex flex-col relative min-h-[500px]">
+                    
+                    <!-- Paper Border styling -->
+                    <div class="academic-double-border p-4 md:p-6 flex-grow flex flex-col parchment-bg">
+                        
+                        <!-- Formal Cambridge Header -->
+                        <div class="text-center academic-serif border-b-2 border-stone-800 pb-4 mb-6">
+                            <h2 class="text-xl md:text-2xl font-bold tracking-tight uppercase">Cambridge Secondary Assessment Suite</h2>
+                            <p class="text-xs italic tracking-wider mt-0.5">A2 KEY (KET) & B1 PRELIMINARY (PET) ACADEMIC COMBINED DIAGNOSTIC</p>
+                            
+                            <div class="flex justify-between items-center text-[10px] font-bold mt-4 max-w-xl mx-auto border-t border-stone-400 pt-2 flex-wrap gap-2">
+                                <span>MAXIMUM MARKS: 45</span>
+                                <span id="candidate-display-tag" class="uppercase">CANDIDATE: [UNREGISTERED]</span>
+                                <span>DURATION: 40 MIN</span>
+                            </div>
+                        </div>
+
+                        <!-- Questions Container -->
+                        <div id="questions-paper-viewport" class="flex-grow space-y-8">
+                            <!-- Questions generated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="flex justify-between items-center mt-6 border-t border-stone-100 pt-4">
+                        <button id="exam-back-trigger" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold rounded text-xs transition flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            Previous Section
+                        </button>
+                        <span id="current-section-lbl" class="text-[10px] font-bold tracking-wider uppercase text-stone-500 font-mono">SECTION INDEX</span>
+                        <button id="exam-next-trigger" class="px-4 py-2 bg-stone-950 hover:bg-stone-850 text-white font-semibold rounded text-xs transition flex items-center gap-1">
+                            Next Section
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="assessment-report-dashboard" class="hidden w-full max-w-5xl mx-auto bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden">
+            <div class="bg-stone-900 text-stone-100 p-6 text-center">
+                <span class="bg-amber-600 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded">Grading Pipeline Complete</span>
+                <h2 class="text-2xl font-bold font-serif text-white tracking-tight mt-2">Linguistic Performance Analytics</h2>
+                <p class="text-[11px] text-stone-400 mt-1 italic font-serif">Assessed under K-S-A Matrix & Bloom's Cognitive Taxonomy levels</p>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- KPI Indicators Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4 text-center">
+                        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">Linguistic Scale</span>
+                        <p id="grade-assessment-lbl" class="text-xl font-bold text-indigo-700 mt-1">Pending Evaluation</p>
+                        <span id="numeric-score-lbl" class="text-[10px] text-stone-400 block mt-0.5">0 / 45 Correct</span>
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4 text-center">
+                        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">Accuracy Rate</span>
+                        <p id="accuracy-rate-lbl" class="text-xl font-bold text-emerald-700 mt-1">0%</p>
+                        <span class="text-[10px] text-stone-400 block mt-0.5">Cambridge Passing Threshold: 60%</span>
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4 text-center">
+                        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">Cognitive Peak</span>
+                        <p id="cognitive-peak-lbl" class="text-xl font-bold text-stone-800 mt-1">Analyzing / Evaluating</p>
+                        <span class="text-[10px] text-stone-400 block mt-0.5">Bloom's Level Distribution</span>
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4 text-center">
+                        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">21st Century Criticality</span>
+                        <p id="criticality-index-lbl" class="text-xl font-bold text-amber-700 mt-1">Intermediate</p>
+                        <span class="text-[10px] text-stone-400 block mt-0.5">Information Scanning Proficiency</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Analytical Graph & Diagnostic Matrices -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Graph Layout -->
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wider">Dynamic Competency Dimension Mapping</h3>
+                            <p class="text-[11px] text-stone-500 mt-0.5">Evaluating performance curves across pedagogical focus areas</p>
+                        </div>
+                        
+                        <!-- Visual Graph Columns -->
+                        <div class="my-6 flex items-end justify-between h-40 px-2 border-b border-stone-300">
+                            <div class="flex flex-col items-center w-1/5 gap-1">
+                                <div id="graph-bar-knowledge" class="w-full bg-blue-600 rounded-t-sm transition-all duration-700 ease-in-out" style="height: 0%"></div>
+                                <span class="text-[9px] font-semibold text-stone-600 text-center truncate w-full">Knowledge</span>
+                            </div>
+                            <div class="flex flex-col items-center w-1/5 gap-1">
+                                <div id="graph-bar-skills" class="w-full bg-emerald-600 rounded-t-sm transition-all duration-700 ease-in-out" style="height: 0%"></div>
+                                <span class="text-[9px] font-semibold text-stone-600 text-center truncate w-full">Parsing Skills</span>
+                            </div>
+                            <div class="flex flex-col items-center w-1/5 gap-1">
+                                <div id="graph-bar-attitudes" class="w-full bg-indigo-600 rounded-t-sm transition-all duration-700 ease-in-out" style="height: 0%"></div>
+                                <span class="text-[9px] font-semibold text-stone-600 text-center truncate w-full">Tone & Comms</span>
+                            </div>
+                            <div class="flex flex-col items-center w-1/5 gap-1">
+                                <div id="graph-bar-blooms" class="w-full bg-rose-600 rounded-t-sm transition-all duration-700 ease-in-out" style="height: 0%"></div>
+                                <span class="text-[9px] font-semibold text-stone-600 text-center truncate w-full">Higher Bloom's</span>
+                            </div>
+                            <div class="flex flex-col items-center w-1/5 gap-1">
+                                <div id="graph-bar-critical" class="w-full bg-amber-600 rounded-t-sm transition-all duration-700 ease-in-out" style="height: 0%"></div>
+                                <span class="text-[9px] font-semibold text-stone-600 text-center truncate w-full">Criticality</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Matrix Breakdown -->
+                    <div class="bg-stone-50 border border-stone-200 rounded p-4">
+                        <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wider">Focus Area Mastery Breakdown</h3>
+                        <p class="text-[11px] text-stone-500 mb-3">Diagnostic categorization of syllabus concepts</p>
+                        
+                        <div class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs">
+                            <div class="flex justify-between items-center p-2 bg-white border border-stone-200 rounded">
+                                <span class="font-medium text-stone-700">Section A: Future Grammatical Tenses</span>
+                                <span id="section-badge-a" class="px-2 py-0.5 bg-stone-100 text-stone-600 rounded font-bold text-[10px]">Pending</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-white border border-stone-200 rounded">
+                                <span class="font-medium text-stone-700">Section B: Lexical Vocabulary & Collocations</span>
+                                <span id="section-badge-b" class="px-2 py-0.5 bg-stone-100 text-stone-600 rounded font-bold text-[10px]">Pending</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-white border border-stone-200 rounded">
+                                <span class="font-medium text-stone-700">Section C: Notice Scanning & Detail Analysis</span>
+                                <span id="section-badge-c" class="px-2 py-0.5 bg-stone-100 text-stone-600 rounded font-bold text-[10px]">Pending</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-white border border-stone-200 rounded">
+                                <span class="font-medium text-stone-700">Section D: Syntactic Troubleshooting (Detective)</span>
+                                <span id="section-badge-d" class="px-2 py-0.5 bg-stone-100 text-stone-600 rounded font-bold text-[10px]">Pending</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-white border border-stone-200 rounded">
+                                <span class="font-medium text-stone-700">Section E: PET Creative Email Blueprints</span>
+                                <span id="section-badge-e" class="px-2 py-0.5 bg-stone-100 text-stone-600 rounded font-bold text-[10px]">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Educator Narrative Box -->
+                <div class="bg-amber-50 border border-amber-200 rounded p-4 mb-6">
+                    <h4 class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-2">Automated Educator Feedback Narrative</h4>
+                    <p id="educator-narrative-box" class="text-amber-950 text-xs leading-relaxed font-serif">
+                        Awaiting assessment execution to run linguistic grading matrices...
+                    </p>
+                </div>
+
+                <!-- CTA Action Controls -->
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <button onclick="downloadWordReportFile()" class="bg-stone-900 hover:bg-stone-800 text-white px-5 py-2.5 rounded font-bold shadow flex items-center gap-2 text-xs uppercase tracking-wider">
+                        <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download MS Word Diagnostic Report (.doc)
+                    </button>
+                    <button onclick="restartExamSession()" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-5 py-2.5 rounded font-bold text-xs uppercase tracking-wider transition">
+                        Restart Diagnostic Pipeline
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-4 border-t border-stone-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center flex-wrap gap-3">
+            <p>&copy; 2026 Cambridge English Bilingual Diagnostic Suite - Grade 5</p>
+            <p class="font-serif italic text-stone-500">Curricular Integration: K-S-A Pathways & 5E PBL Model</p>
+        </div>
+    </footer>
+
+    <script>
+        var activeProfile = { name: "Pudtan", grade: "Grade 5 Bilingual" };
+        var activeSectionIndex = 0;
+        var selectedRecord = {}; 
+        var globalCountdownTimer = null;
+        var durationRemainingSeconds = 2400; // 40 minutes default
+        var isExamEnded = false;
+
+        var diagnosticQuestions = [
+            // ================= SECTION A: FUTURE GRAMMATICAL TENSES (Q1 - Q12) =================
+            {
+                id: 1,
+                section: 0,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Grammar: Spontaneous Decision Formula",
+                stimulus: "Identify the correct verb form based on <b>How_to_Choose_Between_Will_and_Going_To.mp4</b>:<br/><b>Anna:</b> 'We don't have any bread left.'<br/><b>Pudtan:</b> 'Don't worry! I _______ get some from the shop.'",
+                options: ["am going to", "will", "am", "will be going to"],
+                correctAnswer: 1,
+                evidenceClue: "Spontaneous decision made at the moment of speaking (from the video guide)."
+            },
+            {
+                id: 2,
+                section: 0,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Grammar: Pre-Planned Intention",
+                stimulus: "Referencing <b>Week 7 Study Guide_ Future Plans (Grade 5 KET_PET).pdf</b>:<br/>'I have scheduled my holiday parameters. I _______ visit my grandparents in Scotland next month.'",
+                options: ["will", "am going to", "going to", "visiting"],
+                correctAnswer: 1,
+                evidenceClue: "Planned intentions decided before the moment of speaking."
+            },
+            {
+                id: 3,
+                section: 0,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Grammar: Predictions with Evidence",
+                stimulus: "Analyze the environmental cue:<br/>'Look at those dark clouds hanging over the school playground! It _______ rain.'",
+                options: ["will", "is going to", "rains", "is raining"],
+                correctAnswer: 1,
+                evidenceClue: "Prediction based on clear visual/physical evidence."
+            },
+            {
+                id: 4,
+                section: 0,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Grammar: 100% Fixed Arrangements",
+                stimulus: "Analyze the calendar notation:<br/><b>SMS Notice:</b> 'Beale's Restaurant reservation locked in for Friday evening at 8:00 PM.'<br/><b>Translation:</b> We _______ a professional dinner at Beale's this Friday.",
+                options: ["will have", "are having", "are going to have", "have"],
+                correctAnswer: 1,
+                evidenceClue: "Present Continuous is used for 100% fixed future arrangements."
+            },
+            {
+                id: 5,
+                section: 0,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Grammar: Timetabled Schedules",
+                stimulus: "According to the official transit schedule in the Study Guide, which sentence is correct?",
+                options: [
+                    "The public train will leave at exactly 9:00 AM tomorrow.",
+                    "The public train leaves at exactly 9:00 AM tomorrow.",
+                    "The public train is going to leave at exactly 9:00 AM tomorrow.",
+                    "The public train is leaving at exactly 9:00 AM tomorrow."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Simple Present is used for public timetables and scheduled calendar tracks."
+            },
+            {
+                id: 6,
+                section: 0,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Grammar: Future Promises",
+                stimulus: "Which future expression accurately represents a solemn, reliable promise?",
+                options: [
+                    "I promise I will help you with your coding project.",
+                    "I promise I am going to help you with your coding project.",
+                    "I promise I am helping you with your coding project.",
+                    "I promise I help you with your coding project."
+                ],
+                correctAnswer: 0,
+                evidenceClue: "'Will' is the correct structural modal for predictions, offers, and promises."
+            },
+            {
+                id: 7,
+                section: 0,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Grammar: Dialogue Intent Validation",
+                stimulus: "Identify the correct combination:<br/><b>Dialogue Context:</b><br/><b>Teacher:</b> What are your plans for the STEM competition?<br/><b>Pudtan:</b> We _______ build a solar-powered vehicle, but we haven't bought parts yet.",
+                options: ["will", "are going to", "are building", "build"],
+                correctAnswer: 1,
+                evidenceClue: "Represents an intention or plan made before speaking without a locked-in arrangement."
+            },
+            {
+                id: 8,
+                section: 0,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Grammar: Decision Tree Matrix Map",
+                stimulus: `
+                <div class="my-4 bg-white p-4 border rounded shadow-sm text-center">
+                    <svg viewBox="0 0 450 150" class="mx-auto max-w-full h-auto" style="max-height: 120px;">
+                        <rect x="10" y="50" width="100" height="50" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <text x="60" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">DECISION</text>
+                        <line x1="110" y1="75" x2="160" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <rect x="160" y="10" width="120" height="40" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                        <text x="220" y="35" text-anchor="middle" font-size="10" fill="#1e40af">100% Arranged?</text>
+                        <rect x="160" y="100" width="120" height="40" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                        <text x="220" y="125" text-anchor="middle" font-size="10" fill="#166534">Spontaneous?</text>
+                        <line x1="280" y1="120" x2="330" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="330" y="100" width="100" height="40" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+                        <text x="380" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Use [ X ]</text>
+                    </svg>
+                    <p class="text-[11px] text-stone-500 italic mt-2">Diagram: Tense Decision Path. What future helper represents "Use [ X ]" for spontaneous decisions?</p>
+                </div>`,
+                options: ["Going to", "Will", "Present Continuous", "Simple Present"],
+                correctAnswer: 1,
+                evidenceClue: "The 'Future Tense Decision Tree' confirms that spontaneous choices demand the 'Will' helper."
+            },
+            {
+                id: 9,
+                section: 0,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Grammar: Physical Evidence Evaluation",
+                stimulus: "Analyze the scenario:<br/><b>Pamela</b> is standing at the edge of the high diving board, looking down focused and ready. <br/>Which is the correct linguistic representation of her imminent action?",
+                options: [
+                    "Pamela will jump into the pool now.",
+                    "Pamela is going to jump into the pool.",
+                    "Pamela jumps into the pool.",
+                    "Pamela is jumping into the pool next week."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Physical positioning on the board constitutes clear visual evidence, dictating 'is going to'."
+            },
+            {
+                id: 10,
+                section: 0,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Grammar: Stative Verbs pitfall",
+                stimulus: "Choose the sentence that correctly respects stative verb restrictions:",
+                options: [
+                    "I am knowing the answer tomorrow morning.",
+                    "I am going to know the answer tomorrow morning.",
+                    "I will know the answer tomorrow morning.",
+                    "Both B and C are grammatically correct."
+                ],
+                correctAnswer: 3,
+                evidenceClue: "Stative verbs (like 'know') cannot occur in continuous forms. Both B (going to know) and C (will know) are correct."
+            },
+            {
+                id: 11,
+                section: 0,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Grammar: Unplanned Ambitions",
+                stimulus: "Which future expression matches an ambitious but uncommitted life plan?",
+                options: [
+                    "Maybe I am going to buy a robotics laboratory one day.",
+                    "Maybe I am buying a robotics laboratory next week.",
+                    "Maybe I will buy a robotics laboratory one day.",
+                    "Maybe I buy a robotics laboratory."
+                ],
+                correctAnswer: 2,
+                evidenceClue: "'Will' is paired with 'maybe' or uncertainty indicators for uncommitted future dreams."
+            },
+            {
+                id: 12,
+                section: 0,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Grammar: Tense Contrast",
+                stimulus: "Contrast the two scenarios:<br/>1. (Sudden choice): 'The door bell is ringing! I _______ open it.'<br/>2. (Prior choice): 'I _______ buy a textbook on Monday. Here is my budget plan.'",
+                options: [
+                    "1: am going to | 2: will",
+                    "1: will | 2: am going to",
+                    "1: will | 2: am buying",
+                    "1: am going to | 2: am buying"
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Sentence 1 is a rapid, spontaneous choice (will); Sentence 2 is a prior plan/intention (going to)."
+            },
+
+            // ================= SECTION B: THE VOCABULARY VAULT (Q13 - Q20) =================
+            {
+                id: 13,
+                section: 1,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Vocabulary: Arrangement Definitions",
+                stimulus: "According to <b>Week 7 Study Guide_ Future Plans (Grade 5 KET_PET).pdf</b>, what is the definition of an 'Arrangement'?",
+                options: [
+                    "A sudden thought made without planning.",
+                    "A preparation or organized task for a future event.",
+                    "A public holiday that does not require booking.",
+                    "The price of museum admission."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Study Guide Page 1 explicitly defines an Arrangement as an organized task or preparation."
+            },
+            {
+                id: 14,
+                section: 1,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Vocabulary: Collocation Mastery",
+                stimulus: "Choose the correct verb for this common arrangement: 'We need to _______ a meeting to discuss our project.'",
+                options: ["do", "arrange", "make", "pack"],
+                correctAnswer: 1,
+                evidenceClue: "The standard native collocation is 'to arrange a meeting'."
+            },
+            {
+                id: 15,
+                section: 1,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Vocabulary: Travel Collocations",
+                stimulus: "Before boarding our plane at the _______, we must carefully _______ our suitcases.",
+                options: [
+                    "airport / pack",
+                    "hotel / buy",
+                    "museum / reserve",
+                    "journey / arrange"
+                ],
+                correctAnswer: 0,
+                evidenceClue: "'Airport' is the logistical transit hub, and 'pack' is the correct verb matching suitcases."
+            },
+            {
+                id: 16,
+                section: 1,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Vocabulary: Financial Transactions",
+                stimulus: "Before we can attend the exhibition, we have to look up the entry _______ and book our _______ online.",
+                options: [
+                    "ticket / museum",
+                    "price / tickets",
+                    "airport / hotel",
+                    "arrangement / suitcase"
+                ],
+                correctAnswer: 1,
+                evidenceClue: "'Price' refers to cost; 'tickets' are the entry documents."
+            },
+            {
+                id: 17,
+                section: 1,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Vocabulary: Time Expressions",
+                stimulus: "Which of the following represents a standard future time expression?",
+                options: [
+                    "at the weekend",
+                    "yesterday morning",
+                    "last month",
+                    "ago three days"
+                ],
+                correctAnswer: 0,
+                evidenceClue: "'At the weekend' is a core future temporal reference highlighted in the study curriculum."
+            },
+            {
+                id: 18,
+                section: 1,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Vocabulary: Accommodation Context",
+                stimulus: "Complete the sentence: 'Since our flight leaves tomorrow morning, we booked a room at the _______ near the airport.'",
+                options: ["museum", "ticket", "hotel", "arrangement"],
+                correctAnswer: 2,
+                evidenceClue: "A 'hotel' provides overnight accommodation for travelers."
+            },
+            {
+                id: 19,
+                section: 1,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Vocabulary: Semantic Error Identification",
+                stimulus: "Identify the sentence that contains a collocation error:",
+                options: [
+                    "Let's make a plan for the weekend.",
+                    "I will pack my ticket before leaving.",
+                    "We need to book a hotel for our journey.",
+                    "Pudtan wants to arrange a meeting."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "You pack 'suitcases' or 'bags', but you do not 'pack' a ticket (tickets are booked or bought)."
+            },
+            {
+                id: 20,
+                section: 1,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Vocabulary: Urgency Indicators",
+                stimulus: "Which future time expression implies the highest level of immediate priority?",
+                options: ["tomorrow", "immediately", "later", "next week"],
+                correctAnswer: 1,
+                evidenceClue: "'Immediately' means instantly without delay, indicating peak priority."
+            },
+
+            // ================= SECTION C: NOTICE SCANNING & READING (Q21 - Q30) =================
+            {
+                id: 21,
+                section: 2,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Scanning: Invitation Parsing",
+                stimulus: `
+                <div class="my-3 bg-indigo-50 border-2 border-indigo-200 p-4 rounded text-center font-serif">
+                    <p class="text-xs font-bold text-indigo-900 tracking-wider">🎉 JAN'S LEAVING PARTY! 🎉</p>
+                    <p class="text-xs text-indigo-800 mt-1">We are having a farewell event on Saturday at 6:00 PM at The Pizza Place.</p>
+                    <p class="text-[10px] text-indigo-700 font-mono mt-2">RSVP / Contact organizer: Sam</p>
+                </div>
+                According to the invitation details, who is coordinating/organizing the event?`,
+                options: ["Jan", "The Pizza Place", "Sam", "Pudtan"],
+                correctAnswer: 2,
+                evidenceClue: "The notice states the contact/organizer is Sam."
+            },
+            {
+                id: 22,
+                section: 2,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Scanning: Time Detail Extraction",
+                stimulus: "Refer to the party notice in Question 21. When is the event scheduled?",
+                options: [
+                    "Saturday evening at 6:00 PM",
+                    "Sunday morning at 6:00 AM",
+                    "Monday afternoon",
+                    "Friday night"
+                ],
+                correctAnswer: 0,
+                evidenceClue: "The notice explicitly states Saturday at 6:00 PM."
+            },
+            {
+                id: 23,
+                section: 2,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Scanning: Location Extraction",
+                stimulus: "Refer to the party notice in Question 21. Where is the farewell gathering being hosted?",
+                options: [
+                    "At the school laboratory",
+                    "At the airport lounge",
+                    "At The Pizza Place",
+                    "At the local museum"
+                ],
+                correctAnswer: 2,
+                evidenceClue: "The location specified is The Pizza Place."
+            },
+            {
+                id: 24,
+                section: 2,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Scanning: Library Schedule",
+                stimulus: `
+                <div class="my-3 bg-stone-50 border border-stone-300 p-3 rounded font-serif text-center">
+                    <p class="text-xs font-bold text-stone-800">📖 LIBRARY ANNOUNCEMENT 📖</p>
+                    <p class="text-[11px] text-red-700 font-bold mt-1">CLOSED ON SUNDAYS</p>
+                    <p class="text-[11px] text-stone-700">OPEN MON-SAT: 9:00 AM – 6:00 PM</p>
+                </div>
+                According to the notice above, when is the library closed?`,
+                options: ["Saturdays", "Sundays", "Weekdays", "Every morning"],
+                correctAnswer: 1,
+                evidenceClue: "The notice explicitly states CLOSED ON SUNDAYS."
+            },
+            {
+                id: 25,
+                section: 2,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Scanning: Operational Timetable",
+                stimulus: "Refer to the library notice in Question 24. What are the operational hours on Saturdays?",
+                options: [
+                    "9:00 AM to 6:00 PM",
+                    "10:00 AM to 4:00 PM",
+                    "Closed all day",
+                    "9:00 AM to noon"
+                ],
+                correctAnswer: 0,
+                evidenceClue: "It is open Monday to Saturday from 9:00 AM to 6:00 PM."
+            },
+            {
+                id: 26,
+                section: 2,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Scanning: Fee Matrix Interpretation",
+                stimulus: `
+                <div class="my-3 border border-stone-300 rounded overflow-hidden text-xs max-w-sm mx-auto">
+                    <table class="w-full text-left font-serif">
+                        <tr class="bg-stone-800 text-white"><th class="p-2">Museum Category</th><th class="p-2">Admission Price</th></tr>
+                        <tr class="border-b"><td class="p-2">Adult Ticket</td><td class="p-2">$15.00</td></tr>
+                        <tr class="border-b"><td class="p-2">Student Pass (Mon-Fri)</td><td class="p-2">$8.00</td></tr>
+                        <tr class="bg-amber-50"><td class="p-2 text-amber-950 font-bold">⚠️ Weekend Surcharge</td><td class="p-2 text-amber-950 font-bold">+$2.00 per pass</td></tr>
+                    </table>
+                </div>
+                If a student visits the Museum of Future Robotics on a Saturday, how much will their Student Pass cost?`,
+                options: ["$8.00", "$10.00", "$15.00", "$17.00"],
+                correctAnswer: 1,
+                evidenceClue: "The base rate is $8.00 plus the $2.00 weekend surcharge, making it $10.00."
+            },
+            {
+                id: 27,
+                section: 2,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Scanning: Bulk Group Cost Analysis",
+                stimulus: "Using the pricing table in Question 26, what is the cost for a student group of 5 visiting on a Thursday (with no weekend surcharge)?",
+                options: ["$40.00", "$50.00", "$75.00", "$35.00"],
+                correctAnswer: 0,
+                evidenceClue: "5 students * $8.00 base student price = $40.00."
+            },
+            {
+                id: 28,
+                section: 2,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Scanning: Email Coordination Detail",
+                stimulus: `
+                <div class="my-3 bg-white p-3 border border-stone-200 rounded text-xs shadow-sm text-left">
+                    <p class="font-bold text-stone-600">From: Tom &lt;tom@stemschool.edu&gt;</p>
+                    <p class="font-bold text-stone-600">To: Pudtan &lt;pudtan@stemschool.edu&gt;</p>
+                    <p class="mt-2 text-stone-700 leading-relaxed">Let's meet at the cinema on Saturday. The movie starts at 4:00 PM. I'll purchase the tickets now. Make sure you pack some snacks for us!</p>
+                </div>
+                Who is responsible for buying the tickets based on the email text?`,
+                options: ["Pudtan", "Tom", "Both of them", "The teacher"],
+                correctAnswer: 1,
+                evidenceClue: "Tom writes: 'I'll purchase the tickets now.'"
+            },
+            {
+                id: 29,
+                section: 2,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Scanning: Email Assignment Detail",
+                stimulus: "Refer to the email in Question 28. What should Pudtan do/bring?",
+                options: [
+                    "Buy the movie tickets",
+                    "Pack some snacks",
+                    "Arrange a meeting room",
+                    "Reserve the cinema seats"
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Tom writes: 'Make sure you pack some snacks for us!'"
+            },
+            {
+                id: 30,
+                section: 2,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Scanning: Transit Boarding Schedule",
+                stimulus: `
+                <div class="my-3 bg-amber-50 border border-amber-300 p-3 rounded text-xs text-left">
+                    <p class="font-bold text-amber-800">✈️ AIRPORT TERMINAL BULLETIN</p>
+                    <p class="mt-1 text-stone-700 leading-relaxed">Due to construction, check-in desks close early. Travelers with flights scheduled for 4:00 PM must arrive at check-in Counter B7 exactly <b>three hours</b> prior to departure.</p>
+                </div>
+                What is the latest time a student with a 4:00 PM flight can arrive at Counter B7?`,
+                options: ["1:00 PM", "2:00 PM", "3:00 PM", "12:00 PM"],
+                correctAnswer: 0,
+                evidenceClue: "Departure is 4:00 PM. Arriving 3 hours prior means 1:00 PM check-in."
+            },
+
+            // ================= SECTION D: ERROR DETECTIVE MODE (Q31 - Q37) =================
+            {
+                id: 31,
+                section: 3,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Detective: Future Mutation Error",
+                stimulus: "<b>Bug Spotting:</b> Identify the grammatical error in this planned statement:<br/><i>'I will going to the computer laboratory to complete my coding project.'</i>",
+                options: [
+                    "Missing coordinate conjunction.",
+                    "Incorrect combination of 'will' and 'going to'.",
+                    "Subject-verb disagreement.",
+                    "Using 'to' instead of 'for'."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Do not mix 'will' and 'going to' in the same future expression. The correct form is 'I am going to'."
+            },
+            {
+                id: 32,
+                section: 3,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Detective: Modal Infinitive Pitfall",
+                stimulus: "<b>Bug Spotting:</b> Identify the error in the sentence:<br/><i>'Pudtan can to code complex algorithms on his laptop.'</i>",
+                options: [
+                    "The word 'code' must be in the gerund form.",
+                    "The infinitive marker 'to' is incorrect after modal verbs.",
+                    "Laptop should be plural.",
+                    "The subject 'Pudtan' requires 'cans'."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Remove unauthorized syntax. There is no 'to' after modal verbs like 'can'."
+            },
+            {
+                id: 33,
+                section: 3,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Detective: Quantifier Countability",
+                stimulus: "<b>Bug Spotting:</b> Identify the semantic error in this statement:<br/><i>'I have much friends joining the coding club this term.'</i>",
+                options: [
+                    "The quantifier 'much' must be replaced with 'many' for countable nouns.",
+                    "The verb 'have' must be changed to 'has'.",
+                    "Friends should be singular.",
+                    "'joining' should be written as 'joined'."
+                ],
+                correctAnswer: 0,
+                evidenceClue: "Data type mismatch. 'Friends' is countable, which requires 'many' instead of 'much'."
+            },
+            {
+                id: 34,
+                section: 3,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Detective: Simple Correction Match",
+                stimulus: "Identify the correct grammatical fix for: <i>'We don't have many bread.'</i>",
+                options: [
+                    "We don't have many breads.",
+                    "We don't have much bread.",
+                    "We doesn't have much bread.",
+                    "We won't have many bread."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "'Bread' is uncountable, requiring 'much' rather than 'many'."
+            },
+            {
+                id: 35,
+                section: 3,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Detective: Future Intent vs Action",
+                stimulus: "Select the sentence that contains <b>NO</b> grammatical errors:",
+                options: [
+                    "She is going to Scotland last month.",
+                    "He is meeting the principal tomorrow at 10:00 AM.",
+                    "They will having a pizza party yesterday.",
+                    "We are code our STEM project immediately."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "B is correct. Present Continuous is used for a scheduled arrangement."
+            },
+            {
+                id: 36,
+                section: 3,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Detective: Future Continuous Integrity",
+                stimulus: "Analyze this statement: <i>'I am going to packing my suitcase tonight.'</i><br/>What is the correct structural fix?",
+                options: [
+                    "Change 'going to packing' to 'going to pack'.",
+                    "Change 'am' to 'will'.",
+                    "Change 'packing' to 'packs'.",
+                    "Change 'tonight' to 'yesterday'."
+                ],
+                correctAnswer: 0,
+                evidenceClue: "The structure is 'am/is/are + going to + base verb' (going to pack)."
+            },
+            {
+                id: 37,
+                section: 3,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Detective: Advanced Structural Validation",
+                stimulus: "Find the grammatical bug in the sentence below:<br/><i>'The school bus is arriving at exactly 7:30 AM every single morning.'</i>",
+                options: [
+                    "Using Present Continuous instead of Simple Present for recurring public timetables.",
+                    "The term 'exactly' should be omitted.",
+                    "Subject-verb disagreement with 'is'.",
+                    "No error; the sentence is fully correct."
+                ],
+                correctAnswer: 0,
+                evidenceClue: "Recurring public timetables ('every morning') must use the Simple Present ('arrives' instead of 'is arriving')."
+            },
+
+            // ================= SECTION E: EMAIL CREATOR STUDIO & PBL (Q38 - Q45) =================
+            {
+                id: 38,
+                section: 4,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Writing Blueprint: Target Scale",
+                stimulus: "Based on the <b>PET Writing Part 1: The 100-Word Email Blueprint</b> rules:<br/>What is the recommended word count range for an informal email response?",
+                options: ["Around 50 words", "Exactly 150 words", "Approximately 100 words", "More than 250 words"],
+                correctAnswer: 2,
+                evidenceClue: "The blueprint rules recommend writing approximately 100 words."
+            },
+            {
+                id: 39,
+                section: 4,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Writing Blueprint: Core Content Rules",
+                stimulus: "What is the most important content rule when writing your response to Sam's email?",
+                options: [
+                    "You only need to answer the first question.",
+                    "You must answer all 4 prompts from the notes.",
+                    "You should use formal academic vocabulary.",
+                    "You must write at least 300 words."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "To pass, you must cover all 4 prompts mapped out on your brainstorming pad."
+            },
+            {
+                id: 40,
+                section: 4,
+                cognitiveLevel: "Remembering/Understanding",
+                skillLabel: "Writing Blueprint: Stylistic Tone",
+                stimulus: "What tone is considered appropriate for a classmate email response?",
+                options: [
+                    "Extremely formal and dry academic English.",
+                    "Neutral to friendly informal (contractions like 'I'm' are OK).",
+                    "Heavy text slang and shortcuts (like 'u', 'gr8', 'r').",
+                    "Poetic and complex metaphors."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Emails to friends should be friendly and natural, allowing contractions but keeping language standard and clear."
+            },
+            {
+                id: 41,
+                section: 4,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Writing Blueprint: Opening Formula",
+                stimulus: "Which of the following is an appropriate informal Opening Formula?",
+                options: [
+                    "Dear Sir/Madam,",
+                    "Hi Sam, thanks for your email!",
+                    "To Whom It May Concern:",
+                    "Goodbye Sam,"
+                ],
+                correctAnswer: 1,
+                evidenceClue: "Friendly openings like 'Hi [Name], thanks for your email!' are ideal for Block 1."
+            },
+            {
+                id: 42,
+                section: 4,
+                cognitiveLevel: "Applying/Analyzing",
+                skillLabel: "Writing: Creator's Toolkit Reacting",
+                stimulus: "According to the <b>Email Creator's Toolkit</b>, which phrase is used to show <b>Reacting</b>?",
+                options: [
+                    "That's brilliant news!",
+                    "Why don't we go to the shop?",
+                    "Since we are free from class...",
+                    "I'll help you pack."
+                ],
+                correctAnswer: 0,
+                evidenceClue: "'That's brilliant news!' is a core reacting phrase."
+            },
+            {
+                id: 43,
+                section: 4,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Writing: Suggesting function",
+                stimulus: "Using the Creator's Toolkit, which of the following is a <b>Suggesting</b> phrase?",
+                options: [
+                    "That's a great idea!",
+                    "Why don't we meet at Pizza Hut?",
+                    "I'll help you organize the party.",
+                    "This is because we have no homework."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "'Why don't we...?' is used to suggest places or ideas."
+            },
+            {
+                id: 44,
+                section: 4,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Writing: Offering with Will",
+                stimulus: "Which sentence shows the <b>Offering</b> function using 'Will' for Jan's party?",
+                options: [
+                    "I am going to buy a present.",
+                    "I will help you organize the decorations!",
+                    "Why don't we buy a cake?",
+                    "Since we have no school tomorrow."
+                ],
+                correctAnswer: 1,
+                evidenceClue: "'I'll help...' uses 'Will' to make a spontaneous offer of assistance."
+            },
+            {
+                id: 45,
+                section: 4,
+                cognitiveLevel: "Evaluating/Creating",
+                skillLabel: "Writing: Closing Sign-off",
+                stimulus: "Select the most appropriate informal Closing Formula for Block 3:",
+                options: [
+                    "Yours faithfully,",
+                    "Respectfully yours,",
+                    "See you soon, Pudtan.",
+                    "I remain your student,"
+                ],
+                correctAnswer: 2,
+                evidenceClue: "'See you soon, [Name].' is friendly, personal, and fits standard PET informal parameters."
+            }
+        ];
+
+        window.onload = function() {
+            document.getElementById("initialize-test-trigger").onclick = startExamSession;
+            document.getElementById("exam-back-trigger").onclick = navigateToPrevSection;
+            document.getElementById("exam-next-trigger").onclick = navigateToNextSection;
+        };
+
+        function startExamSession() {
+            var rawName = document.getElementById("candidate-name-field").value.trim();
+            if (!rawName) {
+                alert("Please enter your name to register for the assessment.");
+                return;
+            }
+            activeProfile.name = rawName;
+            activeProfile.grade = document.getElementById("candidate-grade-bracket").value;
+
+            // Sync structural candidate displays
+            document.getElementById("candidate-display-tag").innerText = "CANDIDATE: " + activeProfile.name.toUpperCase();
+
+            // Toggle active visual screens
+            document.getElementById("welcome-setup-panel").setAttribute("class", "hidden");
+            document.getElementById("active-test-suite").setAttribute("class", "w-full flex flex-col lg:flex-row gap-6");
+
+            // Build dynamic side questions navigator bubbles
+            buildNavigatorBubbles();
+
+            // Render first section paper
+            activeSectionIndex = 0;
+            renderSelectedSection();
+
+            // Initialize countdown clock
+            runSessionCountdown();
+        }
+
+        function runSessionCountdown() {
+            var timerClockElement = document.getElementById("exam-timer-clock");
+            globalCountdownTimer = setInterval(function() {
+                if (durationRemainingSeconds <= 0) {
+                    clearInterval(globalCountdownTimer);
+                    timerClockElement.innerText = "00:00";
+                    forceAutomaticEvaluation();
+                } else {
+                    durationRemainingSeconds--;
+                    var currentMins = Math.floor(durationRemainingSeconds / 60);
+                    var currentSecs = durationRemainingSeconds % 60;
+                    
+                    var formattedMins = currentMins < 10 ? "0" + currentMins : currentMins;
+                    var formattedSecs = currentSecs < 10 ? "0" + currentSecs : currentSecs;
+                    
+                    timerClockElement.innerText = formattedMins + ":" + formattedSecs;
+
+                    if (durationRemainingSeconds < 300) {
+                        timerClockElement.parentNode.setAttribute("class", "flex items-center gap-2 bg-red-100 text-red-800 px-3.5 py-1.5 rounded-lg border border-red-300 text-xs font-semibold animate-pulse");
+                    }
+                }
+            }, 1000);
+        }
+
+        function buildNavigatorBubbles() {
+            var navigationContainer = document.getElementById("navigation-matrix-board");
+            navigationContainer.innerHTML = "";
+            
+            diagnosticQuestions.forEach(function(item, index) {
+                var bubbleNode = document.createElement("button");
+                bubbleNode.id = "nav-item-bubble-" + item.id;
+                bubbleNode.innerText = item.id;
+                bubbleNode.onclick = function() {
+                    jumpToSpecificSection(item.section);
+                };
+                navigationContainer.appendChild(bubbleNode);
+            });
+            updateNavigatorBubblesState();
+        }
+
+        function updateNavigatorBubblesState() {
+            diagnosticQuestions.forEach(function(item) {
+                var bubbleNode = document.getElementById("nav-item-bubble-" + item.id);
+                if (bubbleNode) {
+                    var isCompleted = selectedRecord[item.id] !== undefined;
+                    var isCurrentSec = item.section === activeSectionIndex;
+
+                    var activeDecoration = "w-9 h-9 rounded text-xs font-bold transition flex items-center justify-center border ";
+                    if (isCurrentSec) {
+                        activeDecoration += "bg-amber-100 text-amber-800 border-amber-400 ring-1 ring-amber-500";
+                    } else if (isCompleted) {
+                        activeDecoration += "bg-stone-800 text-white border-stone-900";
+                    } else {
+                        activeDecoration += "bg-stone-100 text-stone-500 border-stone-200 hover:bg-stone-200";
+                    }
+                    bubbleNode.setAttribute("class", activeDecoration);
+                }
+            });
+        }
+
+        function jumpToSpecificSection(sectionIndex) {
+            activeSectionIndex = sectionIndex;
+            renderSelectedSection();
+        }
+
+        function switchActiveSection(sectionIndex) {
+            activeSectionIndex = sectionIndex;
+            renderSelectedSection();
+        }
+
+        function navigateToPrevSection() {
+            if (activeSectionIndex > 0) {
+                activeSectionIndex--;
+                renderSelectedSection();
+            }
+        }
+
+        function navigateToNextSection() {
+            if (activeSectionIndex < 4) {
+                activeSectionIndex++;
+                renderSelectedSection();
+            } else {
+                promptExamSubmission();
+            }
+        }
+
+        function renderSelectedSection() {
+            var sectionRegistry = [
+                { title: "Section A: Grammatical Precision", desc: "Measures spontaneous helpers (will), pre-planned intents (going to), and future continuous arrangements." },
+                { title: "Section B: Vocabulary & Collocations", desc: "Focuses on high frequency collocations like packing suitcases, booking tickets, and reserving hotels." },
+                { title: "Section C: Notice Scanning Strategies", desc: "Tests speed and accuracy in interpreting schedules, bulk ticket rates, and notice dates." },
+                { title: "Section D: Error Troubleshooting (Detective)", desc: "Requires candidates to debug common grammar pitfalls in future expressions and quantifiers." },
+                { title: "Section E: PET Informal Email Blueprints", desc: "Focuses on structural LEGO blocks and functions within the 100-word email template." }
+            ];
+
+            // Update info display
+            document.getElementById("nav-section-title").innerText = sectionRegistry[activeSectionIndex].title;
+            document.getElementById("nav-section-description").innerText = sectionRegistry[activeSectionIndex].desc;
+
+            // Highlight top navigator pills
+            for (var i = 0; i < 5; i++) {
+                var pill = document.getElementById("section-nav-pill-" + i);
+                if (pill) {
+                    if (i === activeSectionIndex) {
+                        pill.setAttribute("class", "px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center bg-white text-stone-900 shadow-sm ring-1 ring-stone-300");
+                    } else {
+                        pill.setAttribute("class", "px-3 py-1.5 rounded text-[11px] font-bold tracking-wider uppercase whitespace-nowrap flex-grow text-center text-stone-500 hover:bg-stone-200/50 transition");
+                    }
+                }
+            }
+
+            // Render current question set
+            var activeQuestionSet = diagnosticQuestions.filter(function(q) {
+                return q.section === activeSectionIndex;
+            });
+
+            var paperViewport = document.getElementById("questions-paper-viewport");
+            paperViewport.innerHTML = "";
+
+            activeQuestionSet.forEach(function(item) {
+                var itemBox = document.createElement("div");
+                itemBox.setAttribute("class", "border-b border-stone-200 pb-5 last:border-0");
+
+                var itemPathwayLabel = "";
+                if (item.section === 0) itemPathwayLabel = "Grammar Pathway";
+                else if (item.section === 1) itemPathwayLabel = "Lexical Pathway";
+                else if (item.section === 2) itemPathwayLabel = "Cognitive Scanning";
+                else if (item.section === 3) itemPathwayLabel = "Troubleshooting (Bug Detection)";
+                else itemPathwayLabel = "Creative Writing Structure";
+
+                itemBox.innerHTML = `
+                    <div class="flex justify-between items-center flex-wrap gap-2 mb-2 font-serif">
+                        <span class="text-xs font-bold text-indigo-700 tracking-wide uppercase">ITEM #${item.id} • ${item.cognitiveLevel}</span>
+                        <span class="text-[9px] bg-stone-100 border border-stone-300 px-2 py-0.5 rounded text-stone-600 font-bold uppercase tracking-wider">${itemPathwayLabel}</span>
+                    </div>
+                    <div class="text-sm text-stone-800 leading-relaxed font-serif mb-3">${item.stimulus}</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="options-grid-box-${item.id}">
+                        <!-- MCQs rendered dynamically -->
+                    </div>
+                `;
+
+                paperViewport.appendChild(itemBox);
+
+                // Add MCQ options
+                var optionsGrid = document.getElementById("options-grid-box-" + item.id);
+                item.options.forEach(function(optText, optionIndex) {
+                    var optionBtn = document.createElement("button");
+                    optionBtn.id = "question-item-" + item.id + "-opt-item-" + optionIndex;
+
+                    var isSelected = selectedRecord[item.id] === optionIndex;
+                    var defaultBtnStyle = "w-full text-left p-3 rounded border text-xs font-serif transition flex items-center justify-between ";
+                    if (isSelected) {
+                        defaultBtnStyle += "bg-stone-900 border-stone-900 text-white font-bold shadow-sm";
+                    } else {
+                        defaultBtnStyle += "bg-white border-stone-300 text-stone-700 hover:bg-stone-50";
+                    }
+
+                    optionBtn.setAttribute("class", defaultBtnStyle);
+                    optionBtn.innerHTML = `
+                        <span>${String.fromCharCode(65 + optionIndex)}. ${optText}</span>
+                        ${isSelected ? '<span class="text-amber-500 font-bold">&#10004;</span>' : ''}
+                    `;
+                    optionBtn.onclick = function() {
+                        recordCandidateSelection(item.id, optionIndex);
+                    };
+
+                    optionsGrid.appendChild(optionBtn);
+                });
+            });
+
+            // Update statistics
+            var totalSelected = Object.keys(selectedRecord).length;
+            document.getElementById("items-progress-ratio").innerText = totalSelected + "/45";
+            updateNavigatorBubblesState();
+
+            // Set button state
+            var nextTrigger = document.getElementById("exam-next-trigger");
+            if (activeSectionIndex === 4) {
+                nextTrigger.innerHTML = `
+                    <span>Evaluate & Submit Assessment</span>
+                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                `;
+                nextTrigger.setAttribute("class", "px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold rounded text-xs transition flex items-center gap-1 shadow-sm");
+            } else {
+                nextTrigger.innerHTML = `
+                    <span>Next Section</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                `;
+                nextTrigger.setAttribute("class", "px-4 py-2 bg-stone-900 hover:bg-stone-850 text-white font-semibold rounded text-xs transition flex items-center gap-1");
+            }
+
+            document.getElementById("current-section-lbl").innerText = "SECTION " + (activeSectionIndex + 1) + " OF 5";
+        }
+
+        function recordCandidateSelection(itemId, optionIndex) {
+            selectedRecord[itemId] = optionIndex;
+            renderSelectedSection();
+        }
+
+        function promptExamSubmission() {
+            var itemsAnswered = Object.keys(selectedRecord).length;
+            var remainingItems = 45 - itemsAnswered;
+
+            var confirmMsg = "Are you ready to submit your exam sheet?\n\nYou have answered " + itemsAnswered + " of 45 items.";
+            if (remainingItems > 0) {
+                confirmMsg += "\n\n⚠️ WARNING: You have " + remainingItems + " unanswered items remaining! It is highly recommended to answer all questions before submitting.";
+            }
+
+            var proceed = confirm(confirmMsg);
+            if (proceed) {
+                evaluateAndGenerateReport();
+            }
+        }
+
+        function forceAutomaticEvaluation() {
+            alert("⏰ The 40-minute session has expired! Generating performance diagnostics automatically.");
+            evaluateAndGenerateReport();
+        }
+
+        function evaluateAndGenerateReport() {
+            isExamEnded = true;
+            clearInterval(globalCountdownTimer);
+
+            // Display "Evaluated" message in timer widget
+            document.getElementById("exam-indicator-bar").innerHTML = `<span class="text-xs bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg font-bold uppercase tracking-wider">Evaluation Complete</span>`;
+
+            var correctCount = 0;
+            var scoresArray = [0, 0, 0, 0, 0]; // section scores
+
+            diagnosticQuestions.forEach(function(item) {
+                var selectedAnswer = selectedRecord[item.id];
+                if (selectedAnswer === item.correctAnswer) {
+                    correctCount++;
+                    scoresArray[item.section]++;
+                }
+            });
+
+            var overallPercentage = ((correctCount / 45) * 100).toFixed(1);
+
+            // Calculate metrics
+            var knowledgeWeight = (scoresArray[0] + scoresArray[1]) / 20 * 100;
+            var parsingWeight = scoresArray[2] / 10 * 100;
+            var attitudesWeight = scoresArray[4] / 8 * 100;
+            var higherBloomsWeight = (scoresArray[3] + scoresArray[4]) / 15 * 100;
+            var criticalityWeight = (scoresArray[2] + scoresArray[4]) / 18 * 100;
+
+            // Animate graph bars
+            document.getElementById("graph-bar-knowledge").style.height = knowledgeWeight + "%";
+            document.getElementById("graph-bar-skills").style.height = parsingWeight + "%";
+            document.getElementById("graph-bar-attitudes").style.height = attitudesWeight + "%";
+            document.getElementById("graph-bar-blooms").style.height = higherBloomsWeight + "%";
+            document.getElementById("graph-bar-critical").style.height = criticalityWeight + "%";
+
+            // Determine target level scaling
+            var scaleLabel = "Developing (A2)";
+            var statusColor = "text-amber-700";
+            if (correctCount >= 40) {
+                scaleLabel = "Distinguished (B1+)";
+                statusColor = "text-indigo-800";
+            } else if (correctCount >= 31) {
+                scaleLabel = "Proficient (B1)";
+                statusColor = "text-emerald-700";
+            }
+
+            document.getElementById("grade-assessment-lbl").innerText = scaleLabel;
+            document.getElementById("grade-assessment-lbl").setAttribute("class", "text-lg font-bold mt-1 " + statusColor);
+            document.getElementById("numeric-score-lbl").innerText = correctCount + " out of 45 Correct";
+            document.getElementById("accuracy-rate-lbl").innerText = overallPercentage + "%";
+
+            // Update focus badges in diagnostic matrix
+            updateSectionBadgeStatus("section-badge-a", scoresArray[0], 12);
+            updateSectionBadgeStatus("section-badge-b", scoresArray[1], 8);
+            updateSectionBadgeStatus("section-badge-c", scoresArray[2], 10);
+            updateSectionBadgeStatus("section-badge-d", scoresArray[3], 7);
+            updateSectionBadgeStatus("section-badge-e", scoresArray[4], 8);
+
+            // Determine Peak Cognitive performance
+            var cognitiveStrengthText = "Remembering / Understanding";
+            if (scoresArray[4] >= 6) cognitiveStrengthText = "Creating (Email Blueprinting)";
+            else if (scoresArray[3] >= 5) cognitiveStrengthText = "Analyzing (Error Spotting)";
+            else if (scoresArray[2] >= 7) cognitiveStrengthText = "Applying (Details Scanning)";
+            document.getElementById("cognitive-peak-lbl").innerText = cognitiveStrengthText;
+
+            // Determine Critical Thinking proficiency
+            var criticalityStatus = "Developing Analyst";
+            if (criticalityWeight >= 85) criticalityStatus = "Advanced Critic";
+            else if (criticalityWeight >= 60) criticalityStatus = "Active Thinker";
+            document.getElementById("criticality-index-lbl").innerText = criticalityStatus;
+
+            // Generate narrative description
+            var feedbackNarrative = generateFeedbackNarrativeText(correctCount, scoresArray, overallPercentage);
+            document.getElementById("educator-narrative-box").innerHTML = feedbackNarrative;
+
+            // View switch
+            document.getElementById("active-test-suite").setAttribute("class", "hidden");
+            document.getElementById("assessment-report-dashboard").setAttribute("class", "w-full max-w-5xl mx-auto bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden");
+        }
+
+        function updateSectionBadgeStatus(elementId, achieved, total) {
+            var badgeNode = document.getElementById(elementId);
+            if (!badgeNode) return;
+            
+            var percentage = achieved / total;
+            var badgeStyle = "px-2 py-0.5 rounded font-bold text-[10px] uppercase ";
+            var textLabel = "";
+
+            if (percentage >= 0.85) {
+                badgeStyle += "bg-emerald-100 text-emerald-800";
+                textLabel = "Mastered (" + achieved + "/" + total + ")";
+            } else if (percentage >= 0.60) {
+                badgeStyle += "bg-amber-100 text-amber-800";
+                textLabel = "Intermediate (" + achieved + "/" + total + ")";
+            } else {
+                badgeStyle += "bg-red-100 text-red-800";
+                textLabel = "Support Needed (" + achieved + "/" + total + ")";
+            }
+
+            badgeNode.setAttribute("class", badgeStyle);
+            badgeNode.innerText = textLabel;
+        }
+
+        function generateFeedbackNarrativeText(score, scoresArray, percentage) {
+            var feedbackString = "<b>Linguistic Diagnostic Evaluation for Candidate " + activeProfile.name + " (" + activeProfile.grade + "):</b><br/><br/>";
+            
+            if (score >= 40) {
+                feedbackString += "The student shows excellent proficiency across combined A2 Key (KET) and B1 Preliminary (PET) standards, achieving " + score + "/45 (" + percentage + "%). ";
+                feedbackString += "They demonstrate excellent understanding of spontaneous 'will', intentional 'going to', and fixed Present Continuous scheduling rules. ";
+                feedbackString += "Additionally, they processed Notice Scanning and Error Troubleshooting items with ease. ";
+                feedbackString += "<b>Actionable Recommendations:</b> Encourage " + activeProfile.name + " to practice writing 120-word PET opinion essays and focus on advanced modal structures. No immediate grammatical interventions are necessary.";
+            } else if (score >= 31) {
+                feedbackString += "The student is working at a proficient B1 standard, scoring " + score + "/45 (" + percentage + "%). ";
+                feedbackString += "They have a solid grasp of basic grammar rules and travel vocabulary. ";
+                feedbackString += "However, they struggled slightly with Notice Scanning (Section C) and Error Troubleshooting (Section D). ";
+                feedbackString += "<b>Actionable Recommendations:</b> Focus on identifying common grammatical errors (such as mixing 'will' and 'going to') and reviewing transit timetables to build speed.";
+            } else {
+                feedbackString += "The student is working at an emerging/developing A2 standard, scoring " + score + "/45 (" + percentage + "%). ";
+                feedbackString += "There is a clear mix-up of unplanned spontaneous choices versus planned intentions, which sometimes leads to double modal constructions (like 'will going to'). ";
+                feedbackString += "Additionally, their travel vocabulary has minor gaps. ";
+                feedbackString += "<b>Actionable Recommendations:</b> Review the <i>Future Tense Decision Tree</i> and practice step-by-step grammar drills. Encourage the student to review the vocabulary definitions on page 1 of the study guide daily.";
+            }
+
+            return feedbackString;
+        }
+
+        function downloadWordReportFile() {
+            var totalCorrectItems = 0;
+            var sectionCorrectArray = [0, 0, 0, 0, 0];
+            
+            diagnosticQuestions.forEach(function(item) {
+                var chosenAns = selectedRecord[item.id];
+                if (chosenAns === item.correctAnswer) {
+                    totalCorrectItems++;
+                    sectionCorrectArray[item.section]++;
+                }
+            });
+
+            var formattedPercentage = ((totalCorrectItems / 45) * 100).toFixed(1);
+            var competencyLabel = "Developing Learner (A2)";
+            if (totalCorrectItems >= 40) competencyLabel = "Distinguished Learner (B1+)";
+            else if (totalCorrectItems >= 31) competencyLabel = "Proficient Learner (B1)";
+
+            var qualitativeFeedback = document.getElementById("educator-narrative-box").innerText;
+
+            // Format standard HTML output with MS Word styling attributes
+            var wordTemplateContent = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <title>Linguistic Assessment Report</title>
+                <style>
+                    body { font-family: 'Times New Roman', serif; line-height: 1.5; margin: 1in; }
+                    .report-header { text-align: center; border-bottom: 3px double #1e293b; padding-bottom: 12px; margin-bottom: 24px; }
+                    .report-title { font-size: 16pt; font-weight: bold; text-transform: uppercase; }
+                    .report-subtitle { font-size: 11pt; font-style: italic; color: #475569; }
+                    .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+                    .meta-table td { padding: 6px; border: 1px solid #cbd5e1; font-size: 10pt; }
+                    .heading-bar { font-size: 12pt; font-weight: bold; background-color: #f1f5f9; padding: 6px; margin-top: 24px; border-left: 6px solid #1e293b; text-transform: uppercase; }
+                    .data-grid-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+                    .data-grid-table th { background-color: #1e293b; color: #ffffff; padding: 10px; font-size: 9pt; text-align: left; border: 1px solid #1e293b; text-transform: uppercase; }
+                    .data-grid-table td { padding: 10px; border: 1px solid #e2e8f0; font-size: 9pt; }
+                    .narrative-box { border: 1px solid #b45309; background-color: #fffbeb; padding: 16px; margin-top: 16px; font-style: italic; font-size: 10pt; }
+                </style>
+            </head>
+            <body>
+                <div class="report-header">
+                    <div class="report-title">Cambridge Secondary Assessment Suite</div>
+                    <div class="report-subtitle">Grading Report: Diagnostic Evaluation of Linguistic Competency</div>
+                    <p style="font-size: 8pt; color: #64748b; margin-top: 5px;">Curriculum Reference: "Future_English_Blueprint.pptx" & "Week 7 Study Guide_ Future Plans (Grade 5 KET_PET).pdf"</p>
+                </div>
+
+                <table class="meta-table">
+                    <tr>
+                        <td><b>Candidate Name:</b></td><td>${activeProfile.name}</td>
+                        <td><b>Grade Bracket:</b></td><td>${activeProfile.grade}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Diagnostic Level:</b></td><td>A2 Key / B1 Preliminary</td>
+                        <td><b>Academic Mode:</b></td><td>Combined MCQ diagnostic (45 Items)</td>
+                    </tr>
+                </table>
+
+                <div class="heading-bar">Diagnostic Metrics</div>
+                <table class="data-grid-table">
+                    <thead>
+                        <tr>
+                            <th>Performance Section</th>
+                            <th>Section Items</th>
+                            <th>Score Achieved</th>
+                            <th>Accuracy Rate</th>
+                            <th>Proficiency Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Section A: Grammatical Precision (Will vs. Going to)</td>
+                            <td>12</td>
+                            <td>${sectionCorrectArray[0]}</td>
+                            <td>${((sectionCorrectArray[0]/12)*100).toFixed(1)}%</td>
+                            <td>${sectionCorrectArray[0] >= 10 ? 'Mastered' : 'Needs Development'}</td>
+                        </tr>
+                        <tr>
+                            <td>Section B: Lexical Vocabulary & Collocations</td>
+                            <td>8</td>
+                            <td>${sectionCorrectArray[1]}</td>
+                            <td>${((sectionCorrectArray[1]/8)*100).toFixed(1)}%</td>
+                            <td>${sectionCorrectArray[1] >= 7 ? 'Mastered' : 'Needs Development'}</td>
+                        </tr>
+                        <tr>
+                            <td>Section C: Notice Scanning Strategies</td>
+                            <td>10</td>
+                            <td>${sectionCorrectArray[2]}</td>
+                            <td>${((sectionCorrectArray[2]/10)*100).toFixed(1)}%</td>
+                            <td>${sectionCorrectArray[2] >= 8 ? 'Mastered' : 'Needs Development'}</td>
+                        </tr>
+                        <tr>
+                            <td>Section D: Syntactic Troubleshooting (Detective)</td>
+                            <td>7</td>
+                            <td>${sectionCorrectArray[3]}</td>
+                            <td>${((sectionCorrectArray[3]/7)*100).toFixed(1)}%</td>
+                            <td>${sectionCorrectArray[3] >= 5 ? 'Mastered' : 'Needs Development'}</td>
+                        </tr>
+                        <tr>
+                            <td>Section E: PET Creative Email Blueprints</td>
+                            <td>8</td>
+                            <td>${sectionCorrectArray[4]}</td>
+                            <td>${((sectionCorrectArray[4]/8)*100).toFixed(1)}%</td>
+                            <td>${sectionCorrectArray[4] >= 7 ? 'Mastered' : 'Needs Development'}</td>
+                        </tr>
+                        <tr style="font-weight: bold; background-color: #f8fafc;">
+                            <td>OVERALL EVALUATION TOTAL</td>
+                            <td>45</td>
+                            <td>${totalCorrectItems}</td>
+                            <td>${formattedPercentage}%</td>
+                            <td>${competencyLabel}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="heading-bar">Automated Educator Feedback Narrative</div>
+                <div class="narrative-box">
+                    ${qualitativeFeedback}
+                </div>
+
+                <div class="heading-bar">Actionable Study Recommendations</div>
+                <ol style="font-size: 10pt; line-height: 1.5; margin-top: 10px;">
+                    <li><b>Linguistic Intentional Mapping:</b> Review the <i>Future Tense Decision Tree</i> diagram from the Week 7 syllabus daily. Practice categorizing decisions immediately as either spontaneous (will) or planned (going to).</li>
+                    <li><b>Notice Scanning Drills:</b> Practice scanning transport timetables, calendar events, and fee matrices. Pay special attention to weekend surcharges and timeline schedules.</li>
+                    <li><b>Functional Email Practice:</b> Review the 100-word email template Lego Blocks structure. Make sure your emails include an opening formula, paragraphs answering all 4 prompts, and an informal closing formula.</li>
+                </ol>
+
+                <p style="font-size: 8pt; text-align: center; color: #64748b; margin-top: 60px;">This automated diagnostic report was generated from candidate inputs on the interactive A2-B1 Cambridge Secondary Prep Engine.</p>
+            </body>
+            </html>
+            `;
+
+            // Deliver download stream
+            var docBlob = new Blob(['\ufeff' + wordTemplateContent], {
+                type: 'application/msword'
+            });
+            var blobURL = URL.createObjectURL(docBlob);
+            var downloadLink = document.createElement("a");
+            downloadLink.href = blobURL;
+            downloadLink.download = activeProfile.name.replace(/\s+/g, '_') + "_Secondary_Diagnostic_Report.doc";
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+
+        function restartExamSession() {
+            selectedRecord = {};
+            durationRemainingSeconds = 2400;
+            isExamEnded = false;
+            
+            document.getElementById("assessment-report-dashboard").setAttribute("class", "hidden");
+            document.getElementById("welcome-setup-panel").setAttribute("class", "w-full bg-white rounded-xl shadow-md border border-stone-200 p-8 max-w-xl mx-auto my-8");
+            document.getElementById("candidate-name-field").value = "";
+        }
+    </script>
+</body>
+</html>
